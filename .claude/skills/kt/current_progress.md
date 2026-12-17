@@ -1,11 +1,12 @@
 # Current progress — jr-home
 
-**Last updated:** 16 September 2026
+**Last updated:** 18 December 2026
 **Branch:** `main`. PR #6 (the repositioning) was merged on GitHub; the two follow-up commits
 (`fd1c225`, `b3680e3`) were merged to `main` directly as `123a9e9` on 6 Aug at the founders'
 instruction. Commit 6 (Cambridge organiser link) was likewise pushed straight to `main` on 9 Aug at
 the founders' instruction. Commit 7 (SMU LIT Hackathon 2026 award) was built on 11 Sep but sat
 uncommitted until 16 Sep, when it was pushed straight to `main` at the founders' instruction.
+Commit 8 (Business Insider feature) was pushed straight to `main` on 18 Dec, likewise.
 **State:** everything below is committed and on `main`.
 
 ---
@@ -172,6 +173,25 @@ Raphael supplied a photo (team on stage, second-prize cheque for SGD $300) and t
 
 Verified: `npm run build` clean; `npm run lint` still exactly 13 pre-existing problems; grep for `—`
 0 hits in site source.
+
+---
+
+## Commit 8 — Business Insider feature (18 Dec)
+
+Raphael asked for the Business Insider article in the awards section:
+<https://www.businessinsider.com/college-students-singapore-legal-tech-startup-2026-11>.
+Headline, date (4 Nov 2026) and both founders' names were checked on the live page.
+
+- **Eighth card in the awards grid** (`team-banner.tsx`), appended last, which also fills the empty
+  slot seven cards left in the two-column grid. Place "Featured", prize slot "Nov 2026", link label
+  "Read the article".
+- **Typographic panel instead of a photo.** A new optional `outlet` field swaps the image for a dark
+  panel with the outlet name in our serif, and the trophy for a newspaper icon. No Business Insider
+  logo is used. The article's lead photo is credited to Raphael, so his original could replace the
+  panel; it was not found on disk.
+- **JSON-LD: `subjectOf`, not `award[]`.** Coverage is not an award. Unlike the Cambridge organiser
+  page (Commit 6), this article is about the founders and the company, so `subjectOf` is correct.
+- `llms.txt` credentials list, `pricing.md` §3 and `architecture.md` §6 updated to match.
 
 ---
 

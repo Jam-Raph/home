@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { BlurFade } from "./blur-fade"
-import { Trophy } from "lucide-react"
+import { Newspaper, Trophy } from "lucide-react"
 
 const team = [
   {
@@ -103,6 +103,20 @@ const awards = [
     altLink: "",
     altLinkLabel: "",
   },
+  // Press, not an award: no photo, so the card renders `outlet` as type. Mirrored in
+  // app/layout.tsx as the Organization's `subjectOf`, never in its `award[]`.
+  {
+    src: "",
+    alt: "",
+    outlet: "Business Insider",
+    title: "Business Insider feature on our founders",
+    place: "Featured",
+    prize: "Nov 2026",
+    link: "https://www.businessinsider.com/college-students-singapore-legal-tech-startup-2026-11",
+    linkLabel: "Read the article",
+    altLink: "",
+    altLinkLabel: "",
+  },
 ]
 
 export function TeamBanner() {
@@ -160,16 +174,27 @@ export function TeamBanner() {
             <BlurFade key={award.title} delay={0.35 + index * 0.1} inView>
               <div className="group relative rounded-2xl bg-surface-warm/50 border border-transparent hover:border-stone-200 transition-all duration-300 overflow-hidden">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={award.src}
-                    alt={award.alt}
-                    fill
-                    className="object-cover"
-                  />
+                  {award.outlet ? (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-secondary-dark px-6 text-center" aria-hidden="true">
+                      <span className="text-xs uppercase tracking-[0.25em] text-brand-primary font-medium font-mono">As featured in</span>
+                      <span className="text-3xl md:text-4xl text-white font-serif font-normal tracking-[0.05em]">{award.outlet}</span>
+                    </div>
+                  ) : (
+                    <Image
+                      src={award.src}
+                      alt={award.alt}
+                      fill
+                      className="object-cover"
+                    />
+                  )}
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <Trophy className="h-4 w-4 text-brand-primary" />
+                    {award.outlet ? (
+                      <Newspaper className="h-4 w-4 text-brand-primary" />
+                    ) : (
+                      <Trophy className="h-4 w-4 text-brand-primary" />
+                    )}
                     <span className="text-sm font-medium text-brand-primary">{award.place}</span>
                     <span className="text-xs text-stone-400 ml-auto">{award.prize}</span>
                   </div>

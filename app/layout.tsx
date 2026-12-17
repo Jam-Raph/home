@@ -42,6 +42,13 @@ export default function RootLayout({
                     "1st runner up, SMU Legal Innovation and Tech 2024",
                     "2nd place, SMU LIT Hackathon 2026",
                   ],
+                  subjectOf: {
+                    "@type": "NewsArticle",
+                    headline: "These College Students Launched Legal Tech Startup During Finals Week",
+                    url: "https://www.businessinsider.com/college-students-singapore-legal-tech-startup-2026-11",
+                    datePublished: "2026-11-04",
+                    publisher: { "@type": "Organization", name: "Business Insider" },
+                  },
                   sameAs: ["https://www.linkedin.com/company/jamandraph/"],
                 },
                 {
