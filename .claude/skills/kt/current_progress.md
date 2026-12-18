@@ -182,8 +182,9 @@ Raphael asked for the Business Insider article in the awards section:
 <https://www.businessinsider.com/college-students-singapore-legal-tech-startup-2026-11>.
 Headline, date (4 Nov 2026) and both founders' names were checked on the live page.
 
-- **Eighth card in the awards grid** (`team-banner.tsx`), appended last, which also fills the empty
-  slot seven cards left in the two-column grid. Place "Featured", prize slot "Nov 2026", link label
+- **Eighth card in the awards grid** (`team-banner.tsx`), filling the empty slot seven cards left in
+  the two-column grid. First appended last; moved to **first position** the same day at Raphael's
+  instruction, so it is the first card a visitor sees in the section (and the first to fade in). Place "Featured", prize slot "Nov 2026", link label
   "Read the article".
 - **Photo: the article's own lead image**, which Business Insider credits to Raphael (him and Jamison
   at the Jam & Raph booth, P12, TechLaw.Fest 2026). Shipped first as a typographic panel because the

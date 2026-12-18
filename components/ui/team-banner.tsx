@@ -26,6 +26,20 @@ const team = [
 ]
 
 const awards = [
+  // Press, not an award: `outlet` swaps the trophy for a newspaper icon. Mirrored in
+  // app/layout.tsx as the Organization's `subjectOf`, never in its `award[]`.
+  {
+    src: "/awards/business-insider-2026-techlaw-fest.jpg",
+    alt: "Raphael and Jamison at the Jam & Raph booth at TechLaw.Fest 2026, the photo used in the Business Insider feature",
+    outlet: "Business Insider",
+    title: "Business Insider feature on our founders",
+    place: "Featured",
+    prize: "Nov 2026",
+    link: "https://www.businessinsider.com/college-students-singapore-legal-tech-startup-2026-11",
+    linkLabel: "Read the article",
+    altLink: "",
+    altLinkLabel: "",
+  },
   {
     src: "/awards/bbc-2026.jpg",
     alt: "Jam & Raph as Top 6 Finalists at the Bangkok Business Challenge 2026",
@@ -100,20 +114,6 @@ const awards = [
     prize: "$300 SGD",
     link: "https://lnkd.in/p/gEUZjMD2",
     linkLabel: "LinkedIn post",
-    altLink: "",
-    altLinkLabel: "",
-  },
-  // Press, not an award: `outlet` swaps the trophy for a newspaper icon. Mirrored in
-  // app/layout.tsx as the Organization's `subjectOf`, never in its `award[]`.
-  {
-    src: "/awards/business-insider-2026-techlaw-fest.jpg",
-    alt: "Raphael and Jamison at the Jam & Raph booth at TechLaw.Fest 2026, the photo used in the Business Insider feature",
-    outlet: "Business Insider",
-    title: "Business Insider feature on our founders",
-    place: "Featured",
-    prize: "Nov 2026",
-    link: "https://www.businessinsider.com/college-students-singapore-legal-tech-startup-2026-11",
-    linkLabel: "Read the article",
     altLink: "",
     altLinkLabel: "",
   },
