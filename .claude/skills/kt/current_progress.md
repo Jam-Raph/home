@@ -185,10 +185,12 @@ Headline, date (4 Nov 2026) and both founders' names were checked on the live pa
 - **Eighth card in the awards grid** (`team-banner.tsx`), appended last, which also fills the empty
   slot seven cards left in the two-column grid. Place "Featured", prize slot "Nov 2026", link label
   "Read the article".
-- **Typographic panel instead of a photo.** A new optional `outlet` field swaps the image for a dark
-  panel with the outlet name in our serif, and the trophy for a newspaper icon. No Business Insider
-  logo is used. The article's lead photo is credited to Raphael, so his original could replace the
-  panel; it was not found on disk.
+- **Photo: the article's own lead image**, which Business Insider credits to Raphael (him and Jamison
+  at the Jam & Raph booth, P12, TechLaw.Fest 2026). Shipped first as a typographic panel because the
+  original was not on disk; Raphael sent it the same day and it replaced the panel. 1280×960, already
+  4:3, no crop; no location metadata. Saved as `public/awards/business-insider-2026-techlaw-fest.jpg`.
+  A new optional `outlet` field swaps the trophy for a newspaper icon, and an entry with an empty
+  `src` still falls back to the typographic panel. No Business Insider logo is used.
 - **JSON-LD: `subjectOf`, not `award[]`.** Coverage is not an award. Unlike the Cambridge organiser
   page (Commit 6), this article is about the founders and the company, so `subjectOf` is correct.
 - `llms.txt` credentials list, `pricing.md` §3 and `architecture.md` §6 updated to match.

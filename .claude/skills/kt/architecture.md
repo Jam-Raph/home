@@ -108,7 +108,7 @@ drift in this repo.
 | Positioning, offer descriptions, prices | `app/page.tsx` / `app/security/page.tsx` **and** `app/llms.txt/route.ts` | Consistent in substance. llms.txt may carry more (it holds the prices the page deliberately omits). |
 | Site description | `app/layout.tsx` `metadata.description` **and** the Organization JSON-LD node | Same string in both. |
 | Awards | `components/ui/team-banner.tsx` `awards[]` **and** `app/layout.tsx` Organization `award[]` (**and** the credentials list in `app/llms.txt/route.ts`) | Each JSON-LD string is exactly `${place}, ${title}` from the grid entry, in grid order. Adding an award means adding it in all three. |
-| Press | `components/ui/team-banner.tsx` `awards[]` entry with `outlet` set **and** `app/layout.tsx` Organization `subjectOf` (**and** the credentials list in `app/llms.txt/route.ts`) | Shares the awards grid but is **not** an award, so it stays out of JSON-LD `award[]`. `outlet` switches the card to a typographic panel and a newspaper icon. |
+| Press | `components/ui/team-banner.tsx` `awards[]` entry with `outlet` set **and** `app/layout.tsx` Organization `subjectOf` (**and** the credentials list in `app/llms.txt/route.ts`) | Shares the awards grid but is **not** an award, so it stays out of JSON-LD `award[]`. `outlet` swaps the trophy for a newspaper icon; an entry with an empty `src` renders `outlet` as a typographic panel instead of a photo. |
 
 Parity check that has caught real drift:
 
@@ -196,7 +196,7 @@ or parentheses; use `&middot;` for the eyebrow and meta-line separators.
 
 ## 10. Assets
 
-`public/` — `logos/` (client and supporter marks), `headshots/` (three, team grid), `awards/` (six,
+`public/` — `logos/` (client and supporter marks), `headshots/` (three, team grid), `awards/` (eight,
 team banner), `hero-2.png` (hero painting), `fonts/`. Unreferenced but retained: `hero.jpg`,
 `jamraph-hero.mp4`, `border-fade.svg`, `logos/bizibody.png`, `logos/O&B.png` (Oon & Bazul, removed from
 the site August 2026).

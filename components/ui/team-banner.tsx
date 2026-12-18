@@ -103,11 +103,11 @@ const awards = [
     altLink: "",
     altLinkLabel: "",
   },
-  // Press, not an award: no photo, so the card renders `outlet` as type. Mirrored in
+  // Press, not an award: `outlet` swaps the trophy for a newspaper icon. Mirrored in
   // app/layout.tsx as the Organization's `subjectOf`, never in its `award[]`.
   {
-    src: "",
-    alt: "",
+    src: "/awards/business-insider-2026-techlaw-fest.jpg",
+    alt: "Raphael and Jamison at the Jam & Raph booth at TechLaw.Fest 2026, the photo used in the Business Insider feature",
     outlet: "Business Insider",
     title: "Business Insider feature on our founders",
     place: "Featured",
@@ -174,7 +174,7 @@ export function TeamBanner() {
             <BlurFade key={award.title} delay={0.35 + index * 0.1} inView>
               <div className="group relative rounded-2xl bg-surface-warm/50 border border-transparent hover:border-stone-200 transition-all duration-300 overflow-hidden">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  {award.outlet ? (
+                  {!award.src ? (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-secondary-dark px-6 text-center" aria-hidden="true">
                       <span className="text-xs uppercase tracking-[0.25em] text-brand-primary font-medium font-mono">As featured in</span>
                       <span className="text-3xl md:text-4xl text-white font-serif font-normal tracking-[0.05em]">{award.outlet}</span>
