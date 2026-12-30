@@ -351,10 +351,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Featured on: press coverage, its own section between the logo strip and the proof band */}
-      <div className="container mx-auto px-4">
-        <FeaturedOn />
-      </div>
+      {/* Featured on: press coverage, a full-bleed, full-viewport band between the logo strip and the proof band */}
+      <FeaturedOn />
 
       {/* Combined Stats & Testimonial */}
       <section id="proof" className="relative w-full bg-surface-dark-card py-32" style={{ width: "100vw", marginLeft: "calc(-50vw + 50%)" }}>

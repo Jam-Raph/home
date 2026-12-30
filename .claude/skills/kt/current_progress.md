@@ -208,15 +208,21 @@ the site.
 - **New component `components/ui/featured-on.tsx`**, rendered as its own section (`#press`) between
   `#partners` and `#proof`, with a `SectionTracker`; it is not in the navbar. Copy lives in a
   `featuredOn[]` array at the top of the file, so a second outlet is a second object.
-- **Position.** The first pass nested it inside `#partners`, between the "Currently working with"
-  and "Supported by" rows. Raphael corrected that the same day: it goes **below** the logo strip as
-  a section of its own, not inside it.
-- **Design:** a mono "Featured on" eyebrow matching the logo rows above it, then one `surface-warm`
-  card with a gold hairline border: a masthead column (gold rule and mono dateline, the outlet name
-  in Playfair, one line of summary, a ruled footer with "Read the article" and the source domain)
-  beside an inset photo with a mono caption. Cream rather than a dark card on purpose: a dark slab
-  here would sit directly on top of the dark proof band and the `#architects` card below it. Hover turns
-  the border and underline gold and eases the photo in by 4%. The whole card is one stretched link.
+- **Position and shape, after two corrections from Raphael the same day.** The first pass nested a
+  card inside `#partners`, between the two logo rows; the second moved that card below the logo
+  strip but left it sitting on the white page above the grey proof band. Neither was what he
+  wanted: the article gets **its own full-view section**. It is now a full-bleed, `min-h-screen`
+  band with its own background, between the logo strip and the proof band.
+- **Design:** `surface-warm` cream with a soft radial highlight and grain, a gold hairline where it
+  meets the white strip. Left column: gold rule and mono "Featured on" pinned to the photo's top
+  edge, the outlet name in Playfair (up to 72px), one line of summary, and a ruled footer with
+  "Read the article" and the mono dateline pinned to the photo's bottom edge. Right column: the
+  photo in a white mat with a warm shadow, like a framed print, with a mono caption. Cream rather
+  than dark on purpose: a dark band here would butt straight against the dark proof band below it.
+  On phones it stacks: eyebrow, outlet name, summary, photo, footer.
+- **Links.** Only the text link and the photo are clickable (a viewport-sized link would be a trap).
+  The photo carries a mouse-only duplicate anchor, hidden from the tab order and assistive tech.
+  Hover on either turns the underline gold and eases the photo in by 4%.
 - **Copy** stays inside `pricing.md` §3: outlet name in our own type, no outlet logo, no headline, no
   quote from the story. The eyebrow reads "Featured on" at Raphael's instruction.
 - **Photo moved and cropped.** `public/awards/business-insider-2026-techlaw-fest.jpg` became
@@ -232,9 +238,10 @@ the site.
 
 Verified: `npm run build` clean; `npm run lint` still exactly 13 pre-existing problems; FAQ parity
 9/9; `award[]` mirrors the seven grid cards; grep for `—` 0 hits in site source. Browser pass against
-the production build at 1440, 820 and 390px: the dateline and the outlet name each hold one line,
-no horizontal overflow, `elementFromPoint` resolves the photo, the text column and the card padding
-to the article link, a real press-and-release on the photo reaches the link, and
+the production build at 1920×1080, 1440×900, 1280×720, 820×1100 and 390×844: the section is
+full-bleed and at least one viewport tall at every size, sits between `#partners` and `#proof` and
+inside neither, the outlet name holds one line, no horizontal overflow, the photo and the text link
+both open the article, blank areas of the band are not links, there is one tab stop, and
 `document.querySelectorAll('a a').length` is 0.
 
 ---

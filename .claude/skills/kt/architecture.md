@@ -90,8 +90,9 @@ Current section order on `/`:
 `hero → partners → press → proof → architects → (team) → offerings → workshop → in-practice → advisory → build → faq → (CTA banner) → contact`
 
 `team` and the CTA banner have no id and are not tracked. `press` is the "Featured on" section
-(`components/ui/featured-on.tsx`): its own section **below** the whole `#partners` logo strip and above
-`#proof`, not nested inside `#partners`. It has an id and a `SectionTracker` but is not in the navbar,
+(`components/ui/featured-on.tsx`): a full-bleed, full-viewport (`min-h-screen`) cream band of its own,
+**below** the whole `#partners` logo strip and above `#proof`. It is not nested inside `#partners` and
+it is not a card sitting on the white page. It has an id and a `SectionTracker` but is not in the navbar,
 and its outbound link deliberately fires no `cta_clicked` (that event is reserved for CTAs that route
 to `#contact`; autocapture still sees the click). `advisory` and `build` were one combined
 `advisory-build` section until August 2026; nothing should reference that id any more.
@@ -191,11 +192,13 @@ Recurring layout idioms, worth matching rather than reinventing:
 - **Point grid:** `max-w-4xl grid md:grid-cols-2 gap-x-12 gap-y-10`, each item an icon chip
   (`w-10 h-10 rounded-lg bg-brand-primary/10 border border-brand-primary/20`) beside title + description.
 - **Divider between sections:** a 24px-tall vertical gradient hairline.
-- **Press card** (`featured-on.tsx`): `bg-surface-warm` card with a gold hairline border and a warm
-  shadow; a masthead column (gold rule + mono dateline, serif outlet name, ruled footer with the link)
-  beside an inset photo with a mono caption. The whole card is one stretched link, same pattern as the
-  award cards. Keep the link an inline `<a>`: the global `a:active` scale would collapse the stretched
-  overlay on an `inline-flex` anchor.
+- **Press band** (`featured-on.tsx`): the only full-bleed *light* band on the page. `bg-surface-warm`
+  with a soft radial highlight and grain, `min-h-screen`, content centred. Left: gold rule + mono
+  "Featured on", the outlet name in Playfair (one line at every width from 345px up), a summary line,
+  and a ruled footer (link + mono dateline) pinned to the photo's bottom edge. Right: the photo in a
+  white mat, like a framed print. Only the text link and the photo are clickable; the photo carries a
+  mouse-only duplicate anchor (`tabIndex={-1}`, `aria-hidden`) so there is one tab stop and one link
+  for assistive tech. Hover on either turns the underline gold and eases the photo in.
 - **Entrance animation:** wrap in `<BlurFade delay={0.1 + i * 0.05} inView>`. Note the consequence —
   content is invisible until scrolled into view, so a deep link or an instant `scrollTo` lands on a
   blank block for a beat. Expected, not a bug.
