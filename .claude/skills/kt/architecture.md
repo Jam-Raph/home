@@ -68,7 +68,7 @@ no long-running or metered work; the one external call (Telegram) completes in a
 
 | Route | File | Rendering | Purpose |
 |---|---|---|---|
-| `/` | `app/page.tsx` | static, client component | The whole pitch. Eleven sections, one contact form. |
+| `/` | `app/page.tsx` | static, client component | The whole pitch. Eleven sections (plus the `press` block nested inside `partners`), one contact form. |
 | `/security` | `app/security/page.tsx` | static, client component | Trust page for IT and compliance readers. Linked from navbar and footer; **not** a section of `/`. |
 | `/llms.txt` | `app/llms.txt/route.ts` | dynamic route handler, `text/plain`, `max-age=3600` | Full agent-facing brief, including the pricing the page omits. |
 | `/api/form` | `app/api/form/route.ts` | Node handler, POST | Contact form to Telegram. |
@@ -87,9 +87,12 @@ and analytics needs **four** things kept in sync, or it half-works in ways that 
 
 Current section order on `/`:
 
-`hero → partners → proof → architects → (team) → offerings → workshop → in-practice → advisory → build → faq → (CTA banner) → contact`
+`hero → partners (working with → press → supported by) → proof → architects → (team) → offerings → workshop → in-practice → advisory → build → faq → (CTA banner) → contact`
 
-`team` and the CTA banner have no id and are not tracked. `advisory` and `build` were one combined
+`team` and the CTA banner have no id and are not tracked. `press` is the "Featured on" block
+(`components/ui/featured-on.tsx`): it sits **inside** `#partners`, between the two logo rows, with its
+own id and `SectionTracker`. It is not in the navbar, and its outbound link deliberately fires no
+`cta_clicked` (that event is reserved for CTAs that route to `#contact`; autocapture still sees the click). `advisory` and `build` were one combined
 `advisory-build` section until August 2026; nothing should reference that id any more.
 
 **Content shape.** Every section's copy is a `const` array of objects at the top of the `Home()`
@@ -108,7 +111,7 @@ drift in this repo.
 | Positioning, offer descriptions, prices | `app/page.tsx` / `app/security/page.tsx` **and** `app/llms.txt/route.ts` | Consistent in substance. llms.txt may carry more (it holds the prices the page deliberately omits). |
 | Site description | `app/layout.tsx` `metadata.description` **and** the Organization JSON-LD node | Same string in both. |
 | Awards | `components/ui/team-banner.tsx` `awards[]` **and** `app/layout.tsx` Organization `award[]` (**and** the credentials list in `app/llms.txt/route.ts`) | Each JSON-LD string is exactly `${place}, ${title}` from the grid entry, in grid order. Adding an award means adding it in all three. |
-| Press | `components/ui/team-banner.tsx` `awards[]` entry with `outlet` set **and** `app/layout.tsx` Organization `subjectOf` (**and** the credentials list in `app/llms.txt/route.ts`) | Shares the awards grid (Business Insider sits **first**, by founders' choice) but is **not** an award, so it stays out of JSON-LD `award[]`, whose order mirrors the award cards only. `outlet` swaps the trophy for a newspaper icon; an entry with an empty `src` renders `outlet` as a typographic panel instead of a photo. |
+| Press | `components/ui/featured-on.tsx` `featuredOn[]` **and** `app/layout.tsx` Organization `subjectOf` (**and** the credentials list in `app/llms.txt/route.ts`) | Its own "Featured on" block inside `#partners`, directly under "Currently working with" (moved out of the awards grid 30 Dec 2026). **Not** an award, so it stays out of JSON-LD `award[]`. The outlet name is set in our own serif; no outlet logo, and the article headline is not shown on the page. A second outlet is a second object in `featuredOn[]`. |
 
 Parity check that has caught real drift:
 
@@ -187,6 +190,11 @@ Recurring layout idioms, worth matching rather than reinventing:
 - **Point grid:** `max-w-4xl grid md:grid-cols-2 gap-x-12 gap-y-10`, each item an icon chip
   (`w-10 h-10 rounded-lg bg-brand-primary/10 border border-brand-primary/20`) beside title + description.
 - **Divider between sections:** a 24px-tall vertical gradient hairline.
+- **Press card** (`featured-on.tsx`): `bg-surface-warm` card with a gold hairline border and a warm
+  shadow; a masthead column (gold rule + mono dateline, serif outlet name, ruled footer with the link)
+  beside an inset photo with a mono caption. The whole card is one stretched link, same pattern as the
+  award cards. Keep the link an inline `<a>`: the global `a:active` scale would collapse the stretched
+  overlay on an `inline-flex` anchor.
 - **Entrance animation:** wrap in `<BlurFade delay={0.1 + i * 0.05} inView>`. Note the consequence —
   content is invisible until scrolled into view, so a deep link or an instant `scrollTo` lands on a
   blank block for a beat. Expected, not a bug.
@@ -196,8 +204,8 @@ or parentheses; use `&middot;` for the eyebrow and meta-line separators.
 
 ## 10. Assets
 
-`public/` — `logos/` (client and supporter marks), `headshots/` (three, team grid), `awards/` (eight,
-team banner), `hero-2.png` (hero painting), `fonts/`. Unreferenced but retained: `hero.jpg`,
+`public/` — `logos/` (client and supporter marks), `headshots/` (three, team grid), `awards/` (seven,
+team banner), `press/` (one, the Featured on block), `hero-2.png` (hero painting), `fonts/`. Unreferenced but retained: `hero.jpg`,
 `jamraph-hero.mp4`, `border-fade.svg`, `logos/bizibody.png`, `logos/O&B.png` (Oon & Bazul, removed from
 the site August 2026).
 

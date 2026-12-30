@@ -1,13 +1,14 @@
 # Current progress — jr-home
 
-**Last updated:** 18 December 2026
+**Last updated:** 30 December 2026
 **Branch:** `main`. PR #6 (the repositioning) was merged on GitHub; the two follow-up commits
 (`fd1c225`, `b3680e3`) were merged to `main` directly as `123a9e9` on 6 Aug at the founders'
 instruction. Commit 6 (Cambridge organiser link) was likewise pushed straight to `main` on 9 Aug at
 the founders' instruction. Commit 7 (SMU LIT Hackathon 2026 award) was built on 11 Sep but sat
 uncommitted until 16 Sep, when it was pushed straight to `main` at the founders' instruction.
 Commit 8 (Business Insider feature) was pushed straight to `main` on 18 Dec, likewise.
-**State:** everything below is committed and on `main`.
+**State:** everything through Commit 8 is committed and on `main`. Commit 9 (the "Featured on" block)
+is on branch `worktree-featured-on-section` as a draft PR, awaiting the founders' review.
 
 ---
 
@@ -195,6 +196,43 @@ Headline, date (4 Nov 2026) and both founders' names were checked on the live pa
 - **JSON-LD: `subjectOf`, not `award[]`.** Coverage is not an award. Unlike the Cambridge organiser
   page (Commit 6), this article is about the founders and the company, so `subjectOf` is correct.
 - `llms.txt` credentials list, `pricing.md` §3 and `architecture.md` §6 updated to match.
+
+---
+
+## Commit 9 — "Featured on" block (30 Dec)
+
+Raphael asked for the Business Insider article to move up, directly below "Currently working with",
+as a "Featured on" section designed to look expensive while blending in with the rest of the site.
+
+- **New component `components/ui/featured-on.tsx`**, rendered inside `#partners` between the
+  "Currently working with" row and the "Supported by" row. It has its own id (`press`) and
+  `SectionTracker`; it is not in the navbar. Copy lives in a `featuredOn[]` array at the top of the
+  file, so a second outlet is a second object.
+- **Design:** a mono "Featured on" eyebrow matching its two sibling rows, then one `surface-warm`
+  card with a gold hairline border: a masthead column (gold rule and mono dateline, the outlet name
+  in Playfair, one line of summary, a ruled footer with "Read the article" and the source domain)
+  beside an inset photo with a mono caption. Cream rather than a dark card on purpose: a dark slab
+  here stacks against the hero above and the proof band and `#architects` card below. Hover turns
+  the border and underline gold and eases the photo in by 4%. The whole card is one stretched link.
+- **Copy** stays inside `pricing.md` §3: outlet name in our own type, no outlet logo, no headline, no
+  quote from the story. The eyebrow reads "Featured on" at Raphael's instruction.
+- **Photo moved and cropped.** `public/awards/business-insider-2026-techlaw-fest.jpg` became
+  `public/press/…`, with 240px taken off the left edge (an EXIT sign and a blue neon reflection) by a
+  lossless `jpegtran` crop, 1280×960 to 1040×960. With that strip gone, one `object-position` frames
+  both founders and the booth sign at every breakpoint.
+- **Awards grid is awards only again.** The Business Insider entry, the `outlet` field, the
+  newspaper icon and the typographic fallback panel were removed from `team-banner.tsx`. Seven cards
+  remain, so the last row has an empty slot again (see `todo.md`). JSON-LD is unchanged: `award[]`
+  already excluded press, and `subjectOf` still carries the article. `llms.txt` is unchanged.
+- No new analytics event: the outbound link fires no `cta_clicked`, which stays reserved for CTAs
+  that route to `#contact`.
+
+Verified: `npm run build` clean; `npm run lint` still exactly 13 pre-existing problems; FAQ parity
+9/9; `award[]` mirrors the seven grid cards; grep for `—` 0 hits in site source. Browser pass against
+the production build at 1440, 820 and 390px: the dateline and the outlet name each hold one line,
+no horizontal overflow, `elementFromPoint` resolves the photo, the text column and the card padding
+to the article link, a real press-and-release on the photo reaches the link, and
+`document.querySelectorAll('a a').length` is 0.
 
 ---
 

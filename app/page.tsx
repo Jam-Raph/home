@@ -38,6 +38,7 @@ import { PartnerLeadForm } from "./partner-lead-form"
 import { CountUp, stats } from "@/components/ui/stats-banner"
 import { CTABanner } from "@/components/ui/cta-banner"
 import { TeamBanner } from "@/components/ui/team-banner"
+import { FeaturedOn } from "@/components/ui/featured-on"
 import { Footer } from "./footer"
 import { DotPattern } from "@/components/ui/dot-pattern"
 import { smoothScroll } from "@/lib/utils"
@@ -252,6 +253,7 @@ export default function Home() {
       <Navbar/>
       <SectionTracker sectionId="hero" />
       <SectionTracker sectionId="partners" />
+      <SectionTracker sectionId="press" />
       <SectionTracker sectionId="proof" />
       <SectionTracker sectionId="architects" />
       <SectionTracker sectionId="offerings" />
@@ -331,6 +333,7 @@ export default function Home() {
               ))}
             </div>
           </div>
+          <FeaturedOn />
           <div className="flex flex-col gap-8">
             <p className="text-xs uppercase tracking-[0.25em] text-stone-400 font-medium font-mono text-center">Supported by</p>
             <div className="flex items-center justify-center gap-8 md:gap-16 flex-wrap max-w-5xl mx-auto px-4">
