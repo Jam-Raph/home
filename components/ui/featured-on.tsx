@@ -27,7 +27,7 @@ const grain =
 
 export function FeaturedOn() {
   return (
-    <section id="press" aria-label="Featured on" className="flex flex-col gap-8 md:py-4">
+    <section id="press" aria-label="Featured on" className="flex flex-col gap-8 pb-24 md:pb-32">
       <p className="text-xs uppercase tracking-[0.25em] text-stone-400 font-medium font-mono text-center">Featured on</p>
       <div className="flex flex-col gap-6">
         {featuredOn.map((item, index) => (

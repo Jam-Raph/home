@@ -52,7 +52,7 @@ Newest first. Anything marked **defect** is a real bug with a known reproduction
 ## Content
 
 - [ ] **Decide: the awards grid has an empty slot again.** Moving the Business Insider card out to
-      the "Featured on" block (30 Dec) leaves seven award cards in a two-column grid, so the last card
+      the "Featured on" section (30 Dec) leaves seven award cards in a two-column grid, so the last card
       sits alone on the left, as it did from September to December. Options: centre the last card,
       or leave it until an eighth award lands.
 

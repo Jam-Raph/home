@@ -333,7 +333,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <FeaturedOn />
           <div className="flex flex-col gap-8">
             <p className="text-xs uppercase tracking-[0.25em] text-stone-400 font-medium font-mono text-center">Supported by</p>
             <div className="flex items-center justify-center gap-8 md:gap-16 flex-wrap max-w-5xl mx-auto px-4">
@@ -350,6 +349,11 @@ export default function Home() {
             </div>
           </div>
         </section>
+      </div>
+
+      {/* Featured on: press coverage, its own section between the logo strip and the proof band */}
+      <div className="container mx-auto px-4">
+        <FeaturedOn />
       </div>
 
       {/* Combined Stats & Testimonial */}

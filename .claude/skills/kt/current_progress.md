@@ -7,7 +7,7 @@ instruction. Commit 6 (Cambridge organiser link) was likewise pushed straight to
 the founders' instruction. Commit 7 (SMU LIT Hackathon 2026 award) was built on 11 Sep but sat
 uncommitted until 16 Sep, when it was pushed straight to `main` at the founders' instruction.
 Commit 8 (Business Insider feature) was pushed straight to `main` on 18 Dec, likewise.
-**State:** everything through Commit 8 is committed and on `main`. Commit 9 (the "Featured on" block)
+**State:** everything through Commit 8 is committed and on `main`. Commit 9 (the "Featured on" section)
 is on branch `worktree-featured-on-section` as a draft PR, awaiting the founders' review.
 
 ---
@@ -199,20 +199,23 @@ Headline, date (4 Nov 2026) and both founders' names were checked on the live pa
 
 ---
 
-## Commit 9 — "Featured on" block (30 Dec)
+## Commit 9 — "Featured on" section (30 Dec)
 
-Raphael asked for the Business Insider article to move up, directly below "Currently working with",
-as a "Featured on" section designed to look expensive while blending in with the rest of the site.
+Raphael asked for the Business Insider article to move up, below the "Currently working with"
+section, as a "Featured on" section designed to look expensive while blending in with the rest of
+the site.
 
-- **New component `components/ui/featured-on.tsx`**, rendered inside `#partners` between the
-  "Currently working with" row and the "Supported by" row. It has its own id (`press`) and
-  `SectionTracker`; it is not in the navbar. Copy lives in a `featuredOn[]` array at the top of the
-  file, so a second outlet is a second object.
-- **Design:** a mono "Featured on" eyebrow matching its two sibling rows, then one `surface-warm`
+- **New component `components/ui/featured-on.tsx`**, rendered as its own section (`#press`) between
+  `#partners` and `#proof`, with a `SectionTracker`; it is not in the navbar. Copy lives in a
+  `featuredOn[]` array at the top of the file, so a second outlet is a second object.
+- **Position.** The first pass nested it inside `#partners`, between the "Currently working with"
+  and "Supported by" rows. Raphael corrected that the same day: it goes **below** the logo strip as
+  a section of its own, not inside it.
+- **Design:** a mono "Featured on" eyebrow matching the logo rows above it, then one `surface-warm`
   card with a gold hairline border: a masthead column (gold rule and mono dateline, the outlet name
   in Playfair, one line of summary, a ruled footer with "Read the article" and the source domain)
   beside an inset photo with a mono caption. Cream rather than a dark card on purpose: a dark slab
-  here stacks against the hero above and the proof band and `#architects` card below. Hover turns
+  here would sit directly on top of the dark proof band and the `#architects` card below it. Hover turns
   the border and underline gold and eases the photo in by 4%. The whole card is one stretched link.
 - **Copy** stays inside `pricing.md` §3: outlet name in our own type, no outlet logo, no headline, no
   quote from the story. The eyebrow reads "Featured on" at Raphael's instruction.
