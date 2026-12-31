@@ -51,6 +51,11 @@ Newest first. Anything marked **defect** is a real bug with a known reproduction
 
 ## Content
 
+- [ ] **Decide: the awards grid has an empty slot again.** Moving the Business Insider card out to
+      the "Featured on" section (30 Dec) leaves seven award cards in a two-column grid, so the last card
+      sits alone on the left, as it did from September to December. Options: centre the last card,
+      or leave it until an eighth award lands.
+
 - [ ] **Revisit the Advisory eyebrow.** It currently reads "Path 2 · Put your Claude plan to work",
       which states the Advisory/Build distinction up front but assumes the reader already has a Claude
       plan. "Path 2 · Before you build" is the neutral alternative.
@@ -74,6 +79,11 @@ Newest first. Anything marked **defect** is a real bug with a known reproduction
       `animated-gradient-text`, `card`, `dropdown-menu`, `floating-cta`, `shimmer-button`, `sonner`.
       Also unreferenced in `public/`: `hero.jpg`, `jamraph-hero.mp4`, `border-fade.svg`,
       `logos/bizibody.png`.
+
+- [ ] **Navbar logo 400s under a local `next start`.** `/_next/image?url=/J%26R%20logo.png` returns
+      "isn't a valid image" from the local production server (the `&` in the filename); the live site
+      returns 200 for the same URL, so this only bites when checking a production build locally.
+      Renaming the file would remove the trap, but the JSON-LD `logo` URL must change with it.
 
 - [ ] **Replace the stock `README.md`.** It is still `create-next-app` boilerplate. It should say what
       the site is and point at this skill.

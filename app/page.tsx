@@ -38,6 +38,7 @@ import { PartnerLeadForm } from "./partner-lead-form"
 import { CountUp, stats } from "@/components/ui/stats-banner"
 import { CTABanner } from "@/components/ui/cta-banner"
 import { TeamBanner } from "@/components/ui/team-banner"
+import { FeaturedOn } from "@/components/ui/featured-on"
 import { Footer } from "./footer"
 import { DotPattern } from "@/components/ui/dot-pattern"
 import { smoothScroll } from "@/lib/utils"
@@ -252,6 +253,7 @@ export default function Home() {
       <Navbar/>
       <SectionTracker sectionId="hero" />
       <SectionTracker sectionId="partners" />
+      <SectionTracker sectionId="press" />
       <SectionTracker sectionId="proof" />
       <SectionTracker sectionId="architects" />
       <SectionTracker sectionId="offerings" />
@@ -348,6 +350,9 @@ export default function Home() {
           </div>
         </section>
       </div>
+
+      {/* Featured on: press coverage, a full-bleed, full-viewport band between the logo strip and the proof band */}
+      <FeaturedOn />
 
       {/* Combined Stats & Testimonial */}
       <section id="proof" className="relative w-full bg-surface-dark-card py-32" style={{ width: "100vw", marginLeft: "calc(-50vw + 50%)" }}>

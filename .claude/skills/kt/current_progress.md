@@ -1,13 +1,14 @@
 # Current progress — jr-home
 
-**Last updated:** 18 December 2026
+**Last updated:** 30 December 2026
 **Branch:** `main`. PR #6 (the repositioning) was merged on GitHub; the two follow-up commits
 (`fd1c225`, `b3680e3`) were merged to `main` directly as `123a9e9` on 6 Aug at the founders'
 instruction. Commit 6 (Cambridge organiser link) was likewise pushed straight to `main` on 9 Aug at
 the founders' instruction. Commit 7 (SMU LIT Hackathon 2026 award) was built on 11 Sep but sat
 uncommitted until 16 Sep, when it was pushed straight to `main` at the founders' instruction.
 Commit 8 (Business Insider feature) was pushed straight to `main` on 18 Dec, likewise.
-**State:** everything below is committed and on `main`.
+**State:** everything through Commit 8 is committed and on `main`. Commit 9 (the "Featured on" section)
+is on branch `worktree-featured-on-section` as a draft PR, awaiting the founders' review.
 
 ---
 
@@ -195,6 +196,53 @@ Headline, date (4 Nov 2026) and both founders' names were checked on the live pa
 - **JSON-LD: `subjectOf`, not `award[]`.** Coverage is not an award. Unlike the Cambridge organiser
   page (Commit 6), this article is about the founders and the company, so `subjectOf` is correct.
 - `llms.txt` credentials list, `pricing.md` §3 and `architecture.md` §6 updated to match.
+
+---
+
+## Commit 9 — "Featured on" section (30 Dec)
+
+Raphael asked for the Business Insider article to move up, below the "Currently working with"
+section, as a "Featured on" section designed to look expensive while blending in with the rest of
+the site.
+
+- **New component `components/ui/featured-on.tsx`**, rendered as its own section (`#press`) between
+  `#partners` and `#proof`, with a `SectionTracker`; it is not in the navbar. Copy lives in a
+  `featuredOn[]` array at the top of the file, so a second outlet is a second object.
+- **Position and shape, after two corrections from Raphael the same day.** The first pass nested a
+  card inside `#partners`, between the two logo rows; the second moved that card below the logo
+  strip but left it sitting on the white page above the grey proof band. Neither was what he
+  wanted: the article gets **its own full-view section**. It is now a full-bleed, `min-h-screen`
+  band with its own background, between the logo strip and the proof band.
+- **Design:** `surface-warm` cream with a soft radial highlight and grain, a gold hairline where it
+  meets the white strip. Left column: gold rule and mono "Featured on" pinned to the photo's top
+  edge, the outlet name in Playfair (up to 72px), one line of summary, and a ruled footer with
+  "Read the article" and the mono dateline pinned to the photo's bottom edge. Right column: the
+  photo in a white mat with a warm shadow, like a framed print, with a mono caption. Cream rather
+  than dark on purpose: a dark band here would butt straight against the dark proof band below it.
+  On phones it stacks: eyebrow, outlet name, summary, photo, footer.
+- **Links.** Only the text link and the photo are clickable (a viewport-sized link would be a trap).
+  The photo carries a mouse-only duplicate anchor, hidden from the tab order and assistive tech.
+  Hover on either turns the underline gold and eases the photo in by 4%.
+- **Copy** stays inside `pricing.md` §3: outlet name in our own type, no outlet logo, no headline, no
+  quote from the story. The eyebrow reads "Featured on" at Raphael's instruction.
+- **Photo moved and cropped.** `public/awards/business-insider-2026-techlaw-fest.jpg` became
+  `public/press/…`, with 240px taken off the left edge (an EXIT sign and a blue neon reflection) by a
+  lossless `jpegtran` crop, 1280×960 to 1040×960. With that strip gone, one `object-position` frames
+  both founders and the booth sign at every breakpoint.
+- **Awards grid is awards only again.** The Business Insider entry, the `outlet` field, the
+  newspaper icon and the typographic fallback panel were removed from `team-banner.tsx`. Seven cards
+  remain, so the last row has an empty slot again (see `todo.md`). JSON-LD is unchanged: `award[]`
+  already excluded press, and `subjectOf` still carries the article. `llms.txt` is unchanged.
+- No new analytics event: the outbound link fires no `cta_clicked`, which stays reserved for CTAs
+  that route to `#contact`.
+
+Verified: `npm run build` clean; `npm run lint` still exactly 13 pre-existing problems; FAQ parity
+9/9; `award[]` mirrors the seven grid cards; grep for `—` 0 hits in site source. Browser pass against
+the production build at 1920×1080, 1440×900, 1280×720, 820×1100 and 390×844: the section is
+full-bleed and at least one viewport tall at every size, sits between `#partners` and `#proof` and
+inside neither, the outlet name holds one line, no horizontal overflow, the photo and the text link
+both open the article, blank areas of the band are not links, there is one tab stop, and
+`document.querySelectorAll('a a').length` is 0.
 
 ---
 
